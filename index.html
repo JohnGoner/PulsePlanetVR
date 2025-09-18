@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NodeBeat 2.0</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="toolbar">
+        <button id="btn-play" aria-label="Play/Pause">▶</button>
+        <label class="control">
+          <input id="tempo" type="range" min="40" max="200" value="120" />
+          <span id="tempoValue">120</span>
+        </label>
+      </header>
+
+      <main class="stage">
+        <aside class="palette" id="palette">
+          <div class="palette-section">
+            <div class="title">Planets</div>
+            <div class="items">
+              <button class="pill planet" draggable="true" data-kind="planet" data-category="drum">Drum</button>
+              <button class="pill planet" draggable="true" data-kind="planet" data-category="bass">Bass</button>
+              <button class="pill planet" draggable="true" data-kind="planet" data-category="lead">Lead</button>
+              <button class="pill planet" draggable="true" data-kind="planet" data-category="pad">Pad</button>
+            </div>
+          </div>
+          <div class="palette-section">
+            <div class="title">Moons</div>
+            <div class="items" id="moon-items">
+              <button class="pill moon" draggable="true" data-kind="moon" data-voice="kick">Kick</button>
+              <button class="pill moon" draggable="true" data-kind="moon" data-voice="snare">Snare</button>
+              <button class="pill moon" draggable="true" data-kind="moon" data-voice="hat">HiHat</button>
+              <button class="pill moon" draggable="true" data-kind="moon" data-degree-index="0">①</button>
+              <button class="pill moon" draggable="true" data-kind="moon" data-degree-index="1">②</button>
+              <button class="pill moon" draggable="true" data-kind="moon" data-degree-index="2">③</button>
+              <button class="pill moon" draggable="true" data-kind="moon" data-degree-index="3">④</button>
+              <button class="pill moon" draggable="true" data-kind="moon" data-degree-index="4">⑤</button>
+              <button class="pill moon" draggable="true" data-kind="moon" data-degree-index="5">⑥</button>
+            </div>
+          </div>
+        </aside>
+        <section class="canvas-wrap">
+          <canvas id="canvas"></canvas>
+          <div class="hint">Drag planets & moons to canvas • Auto-connect by proximity • Pulses trigger sounds</div>
+          <div id="toast" class="toast" hidden></div>
+          <div id="overlay" class="overlay" hidden></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/App.js"></script>
+  </body>
+</html>

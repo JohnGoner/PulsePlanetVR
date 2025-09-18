@@ -1,0 +1,50 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+
+# Unity specific
+/NodeBeat VR/Temp/
+/NodeBeat VR/Obj/
+/NodeBeat VR/Library/
+/NodeBeat VR/Logs/
+/NodeBeat VR/Build/
+/NodeBeat VR/Builds/
+/NodeBeat VR/UserSettings/
+/NodeBeat VR/Build/
+/NodeBeat VR/Assets/Library/
+/NodeBeat VR/Assets/AssetStore*
+*.apk
+*.unitypackage
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# VS Code
+.vscode/
+
+# Claude Code
+.claude/
+
+# Cache files
+*.cache
+*.tmp
+*.temp
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs
+*.log

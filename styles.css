@@ -1,0 +1,276 @@
+/* Reset & Base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; color: #fff; font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; overflow: hidden; }
+
+/* App Layout */
+.app { 
+  display: grid; 
+  grid-template-rows: 60px 1fr; 
+  height: 100vh; 
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+/* Toolbar - Minimal */
+.toolbar { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  gap: 32px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 100;
+}
+
+/* Play Button - Minimalist Circle */
+#btn-play {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+#btn-play:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+#btn-play:active {
+  transform: scale(0.95);
+}
+
+/* Tempo Control - Sleek */
+.control {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+#tempo {
+  -webkit-appearance: none;
+  width: 120px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+  outline: none;
+}
+
+#tempo::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+#tempo::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+#tempoValue {
+  min-width: 60px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stage Layout */
+.stage { 
+  display: grid; 
+  grid-template-columns: 200px 1fr; 
+  height: 100%;
+}
+
+/* Palette - Ultra Minimal */
+.palette { 
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  overflow-y: auto;
+}
+
+.palette-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.4;
+  margin-bottom: 8px;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Pills - Geometric & Clean */
+.pill {
+  height: 32px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.pill:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+  transform: translateX(4px);
+}
+
+/* Planet Colors - Subtle Gradients */
+.pill.planet[data-category="drum"] { 
+  background: linear-gradient(135deg, rgba(255, 100, 100, 0.1) 0%, rgba(255, 50, 50, 0.05) 100%);
+  border-color: rgba(255, 100, 100, 0.2);
+}
+
+.pill.planet[data-category="bass"] { 
+  background: linear-gradient(135deg, rgba(100, 255, 200, 0.1) 0%, rgba(50, 255, 150, 0.05) 100%);
+  border-color: rgba(100, 255, 200, 0.2);
+}
+
+.pill.planet[data-category="lead"] { 
+  background: linear-gradient(135deg, rgba(100, 150, 255, 0.1) 0%, rgba(50, 100, 255, 0.05) 100%);
+  border-color: rgba(100, 150, 255, 0.2);
+}
+
+.pill.planet[data-category="pad"] { 
+  background: linear-gradient(135deg, rgba(200, 100, 255, 0.1) 0%, rgba(150, 50, 255, 0.05) 100%);
+  border-color: rgba(200, 100, 255, 0.2);
+}
+
+.pill.moon { 
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Canvas Area */
+.canvas-wrap { 
+  position: relative; 
+  background: radial-gradient(circle at 30% 20%, rgba(100, 150, 255, 0.03) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(200, 100, 255, 0.03) 0%, transparent 50%);
+}
+
+#canvas { 
+  width: 100%; 
+  height: 100%; 
+  display: block; 
+  cursor: crosshair;
+}
+
+/* Hint - Subtle */
+.hint { 
+  position: absolute; 
+  left: 24px; 
+  bottom: 24px; 
+  opacity: 0.3; 
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  pointer-events: none; 
+  max-width: 300px;
+  line-height: 1.4;
+}
+
+/* Toast - Minimal */
+.toast { 
+  position: absolute; 
+  right: 24px; 
+  top: 24px; 
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 16px; 
+  border-radius: 12px; 
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Overlay */
+.overlay { 
+  position: absolute; 
+  inset: 0; 
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px); 
+  pointer-events: none; 
+}
+
+/* Scrollbar Styling */
+.palette::-webkit-scrollbar {
+  width: 2px;
+}
+
+.palette::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.palette::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  
+  .palette {
+    max-height: 120px;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  
+  .palette-section {
+    min-width: 150px;
+  }
+  
+  .items {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
